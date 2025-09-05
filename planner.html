@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик - Dungeon Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>Dungeon Planner</h1>
+                    <span>Ваш проводник в мир НРИ</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="#sessions">Мои сессии</a></li>
+                    <li><a href="#characters">Персонажи</a></li>
+                    <li><a href="login.html" class="btn-primary">Выйти</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="planner-main">
+        <!-- Переключатель ролей -->
+        <div class="role-switcher">
+            <button class="role-btn" data-role="player">Игрок</button>
+            <button class="role-btn active" data-role="master">Мастер</button>
+        </div>
+
+        <!-- Контент для Игрока -->
+        <section id="player-content" class="role-content">
+            <div class="container">
+                <h2>Доступные сессии</h2>
+                
+                <div class="sessions-grid">
+                    <div class="session-card">
+                        <div class="session-header">
+                            <h3>Поход в Подгорье</h3>
+                            <span class="session-status active">Набор открыт</span>
+                        </div>
+                        <div class="session-info">
+                            <p><strong>Система:</strong> D&D 5e</p>
+                            <p><strong>Мастер:</strong> Гэндальф Серый</p>
+                            <p><strong>Дата:</strong> 15 декабря, 19:00</p>
+                            <p><strong>Место:</strong> Онлайн (Discord)</p>
+                            <p><strong>Участники:</strong> 3/5</p>
+                        </div>
+                        <button class="btn-join">Присоединиться</button>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-header">
+                            <h3>Тайны Водопада</h3>
+                            <span class="session-status full">Мест нет</span>
+                        </div>
+                        <div class="session-info">
+                            <p><strong>Система:</strong> Pathfinder</p>
+                            <p><strong>Мастер:</strong> Арвен</p>
+                            <p><strong>Дата:</strong> 20 декабря, 18:00</p>
+                            <p><strong>Место:</strong> Офлайн (Кафе "Дракон")</p>
+                            <p><strong>Участники:</strong> 6/6</p>
+                        </div>
+                        <button class="btn-join" disabled>Мест нет</button>
+                    </div>
+
+                    <div class="session-card">
+                        <div class="session-header">
+                            <h3>Зов Ктулху</h3>
+                            <span class="session-status active">Набор открыт</span>
+                        </div>
+                        <div class="session-info">
+                            <p><strong>Система:</strong> Call of Cthulhu</p>
+                            <p><strong>Мастер:</strong> Лавкрафт</p>
+                            <p><strong>Дата:</strong> 22 декабря, 20:00</p>
+                            <p><strong>Место:</strong> Онлайн (Roll20)</p>
+                            <p><strong>Участники:</strong> 2/4</p>
+                        </div>
+                        <button class="btn-join">Присоединиться</button>
+                    </div>
+                </div>
+
+                <div class="my-sessions">
+                    <h2>Мои записи</h2>
+                    <div class="session-list">
+                        <div class="my-session">
+                            <h4>Поход в Подгорье</h4>
+                            <p>15 декабря, 19:00 • Персонаж: Элринд, эльф-следопыт</p>
+                            <span class="status confirmed">Подтверждено</span>
+                        </div>
+                        <div class="my-session">
+                            <h4>Зов Ктулху</h4>
+                            <p>22 декабря, 20:00 • Персонаж: Профессор Картер</p>
+                            <span class="status pending">Ожидание подтверждения</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контент для Мастера -->
+        <section id="master-content" class="role-content active">
+            <div class="container">
+                <div class="master-header">
+                    <h2>Управление сессиями</h2>
+                    <button class="btn-create">Создать сессию</button>
+                </div>
+
+                <div class="master-sessions">
+                    <div class="master-session">
+                        <div class="session-controls">
+                            <h3>Поход в Подгорье</h3>
+                            <div class="session-actions">
+                                <button class="btn-edit">✏️</button>
+                                <button class="btn-delete">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <p><strong>Система:</strong> D&D 5e • <strong>Дата:</strong> 15 декабря, 19:00</p>
+                            <p><strong>Участники:</strong> 3/5 подтверждено</p>
+                        </div>
+                        <div class="participants-list">
+                            <h4>Участники:</h4>
+                            <div class="participant">
+                                <span>Элринд (эльф-следопыт)</span>
+                                <span class="status confirmed">✓</span>
+                            </div>
+                            <div class="participant">
+                                <span>Громар (дварф-воин)</span>
+                                <span class="status confirmed">✓</span>
+                            </div>
+                            <div class="participant">
+                                <span>Лилия (полуэльф-чародей)</span>
+                                <span class="status pending">?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="master-session">
+                        <div class="session-controls">
+                            <h3>Тайны Водопада</h3>
+                            <div class="session-actions">
+                                <button class="btn-edit">✏️</button>
+                                <button class="btn-delete">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="session-details">
+                            <p><strong>Система:</strong> Pathfinder • <strong>Дата:</strong> 20 декабря, 18:00</p>
+                            <p><strong>Участники:</strong> 6/6 (полная группа)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="session-form" style="display: none;">
+                    <h3>Создать новую сессию</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Название сессии</label>
+                                <input type="text" placeholder="Название приключения">
+                            </div>
+                            <div class="form-group">
+                                <label>Система</label>
+                                <select>
+                                    <option>D&D 5e</option>
+                                    <option>Pathfinder</option>
+                                    <option>Warhammer</option>
+                                    <option>Call of Cthulhu</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Дата и время</label>
+                                <input type="datetime-local">
+                            </div>
+                            <div class="form-group">
+                                <label>Макс. участников</label>
+                                <input type="number" min="2" max="10" value="4">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea placeholder="Опишите ваше приключение..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-save">Создать сессию</button>
+                            <button type="button" class="btn-cancel">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

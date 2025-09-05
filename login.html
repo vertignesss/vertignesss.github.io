@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Dungeon Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Dungeon Planner</h1>
+                <p>Войдите в свой мир приключений</p>
+            </div>
+            
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" placeholder="ваш@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-password">
+                        <label for="password">Пароль</label>
+                        <a href="#" class="forgot-link">Забыли пароль?</a>
+                    </div>
+                    <input type="password" id="password" placeholder="Введите пароль" required>
+                </div>
+                
+                <button type="submit" class="btn-auth">Войти в мир приключений</button>
+            </form>
+            
+            
+            <div class="auth-footer">
+                <p>Новый искатель приключений? <br><a href="#">Создайте аккаунт</a></p>
+            </div>
+        </div>
+        
+        <div class="auth-dice">
+            <div class="dice d20">20</div>
+            <div class="dice d12">12</div>
+        </div>
+    </div>
+</body>
+</html>
